@@ -1,0 +1,77 @@
+{
+  "name": "comment-sweep",
+  "displayName": "Comment Sweep",
+  "description": "Removes single-line and multi-line comments from code in any language, without touching strings, code, or other content.",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "publisher": "sallbro",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "comments",
+    "remove comments",
+    "strip comments",
+    "clean code",
+    "minify"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sallbro/comment-sweep"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "commentSweep.removeFromFile",
+        "title": "Comment Sweep: Remove Comments from File"
+      },
+      {
+        "command": "commentSweep.removeFromSelection",
+        "title": "Comment Sweep: Remove Comments from Selection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "commentSweep.removeFromFile",
+          "group": "1_modification",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "commentSweep.removeFromSelection",
+          "group": "1_modification",
+          "when": "editorHasSelection"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "commentSweep.removeFromFile"
+        },
+        {
+          "command": "commentSweep.removeFromSelection",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "commentSweep.removeFromFile",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "commentSweep.removeFromSelection",
+        "key": "ctrl+alt+shift+c",
+        "mac": "cmd+alt+shift+c",
+        "when": "editorHasSelection"
+      }
+    ]
+  }
+}
